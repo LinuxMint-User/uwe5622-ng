@@ -1,6 +1,6 @@
 # AGENTS.md（uwe5622-ng）
 
-> 本文件只规定“怎么在这个仓库里工作”。总规则见 `../AGENTS.md`（工作区）与 `../../AGENTS.md`（顶层）；背景见 `README.md` 与 `docs/STATUS.md`。
+> 本文件规定“怎么在本仓库里工作”；工作区规则见 `../AGENTS.md`，背景见 `README.md` 与 `docs/STATUS.md`，记录规范见 `docs/RECORDING.md`。
 
 ## 新会话第一步（不要跳过）
 

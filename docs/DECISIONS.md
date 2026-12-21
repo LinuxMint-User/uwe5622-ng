@@ -11,7 +11,7 @@
 | W-004 | 2026-12-21 | 蓝牙初始化根因 | `Write_Default_Link_Policy`(0x000d) 因 park 能力返回 0x12，`hci_init3` 中止，`hci0` 停在 `HCI_SETUP` | 事实 | `README.md` 依赖 4；冻结 `计划.md` §9.6 | active | — |
 | W-005 | 2026-12-21 | ini 理论结论 | 曾判断“改 `bt_configure_pskey.ini` 不能改变芯片上报的 LMP 特性” | 事实 | 冻结 `计划.md` §9.6 | refuted | W-006 |
 | W-006 | 2026-12-21 | 蓝牙零补丁方案 | 把 ini 的 `feature_set` 第 2 字节由 `0xFF` 改 `0xFE` 后 park 位清除，`hci0` 正常 powered；零内核补丁方案生效 | 事实 | `README.md` 依赖 4；2026-10-29 实测（冻结 `计划.md` §9.6） | active | — |
-| W-007 | 2026-12-21 | 蓝牙备选补丁 | 内核补丁 `board/6.18-bt-link-policy-park.patch` 仅作备选保留，当前不部署；不替代 ini 方案 | 决定 | 冻结 `计划.md` §9.6；`../board/README.md` | active | — |
+| W-007 | 2026-12-21 | 蓝牙备选补丁 | 内核补丁 `board/6.18-bt-link-policy-park.patch` 仅作备选保留，当前不部署；不替代 ini 方案 | 决定 | 冻结 `计划.md` §9.6；`../../board/README.md` | active | — |
 | W-008 | 2026-12-21 | 以太网 LED | 以太网 LED 改走主线 PHY LED 框架（设备树 `leds` 子节点），删除 motorcomm 内核补丁 | 事实 | 冻结 `计划.md` 以太网 LED 段；`../UPSTREAM.md` | active | — |
 | W-009 | 2026-12-21 | 旧 LED 方案 | 曾用 motorcomm 内核补丁写 LED 寄存器，因改走主线 PHY LED 框架而废弃 | 事实 | 冻结 `计划.md` 以太网 LED 段 | superseded | W-008 |
 | W-010 | 2026-12-21 | 固件加载 | 固件加载用 `request_firmware()`，不改回 `filp_open`/`wcn_fs.h` | 决定 | `README.md` 与 Armbian 对比表 | active | — |

@@ -27,7 +27,7 @@
 |---|---|
 | [`../../计划.md`](../../计划.md) | 工作区早期移植计划与 6.18/7.2.13 记录（冻结） |
 
-## 总索引
+## 项目入口
 
-- 上级工作区索引：[`../../docs/README.md`](../../docs/README.md)
-- 顶层索引：[`../../../docs/README.md`](../../../docs/README.md)
+- 仓库根说明：[`../README.md`](../README.md)
+- 工作区文档索引：[`../../docs/README.md`](../../docs/README.md)
