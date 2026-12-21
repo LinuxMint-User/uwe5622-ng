@@ -1,5 +1,7 @@
 # uwe5622-ng
 
+> 工作规则见 [`AGENTS.md`](AGENTS.md)；文档索引见 [`docs/README.md`](docs/README.md)；现行状态见 [`docs/STATUS.md`](docs/STATUS.md)。
+
 Unisoc（展锐）UWE5622 / AW859A 无线芯片的 WiFi + 蓝牙驱动，**树外（out-of-tree）构建**，面向主线内核。
 
 当前主要在 Orange Pi Zero 3（Allwinner H618，SDIO 接法）上验证，四个模块：
@@ -26,13 +28,13 @@ Unisoc（展锐）UWE5622 / AW859A 无线芯片的 WiFi + 蓝牙驱动，**树�
 
 ## 与 Armbian 版本的区别
 
-Armbian 也在维护同一份驱动：[armbian/uwe5622](https://github.com/armbian/uwe5622)。两者同源
+Armbian 也曾维护同一份驱动：[armbian/uwe5622](https://github.com/armbian/uwe5622)。**该仓库已于 2026-12-20 归档（archived），不再演进**；下表保留作历史对比。两者同源
 （他们从 `uwe5622-allwinner-v6.3.patch` 起步，本仓库从 Orange Pi 的 6.1 厂商树起步），
 213 个文件里 119 个逐字节相同，实质差异约 3.7k 行（占 1.8%）。区别在工程取向，不在驱动功能：
 
 | | Armbian | 本仓库 |
 |---|---|---|
-| 重心 | 覆盖面：Armbian 构建系统内的多块板，Allwinner + Rockchip，6.1 ~ 7.3 | 深度：单板实测，`6.18.0` / `7.2.13` |
+| 重心 | 覆盖面：Armbian 构建系统内的多块板，Allwinner + Rockchip，6.1 ~ 7.1 | 深度：单板实测，`6.18.0` / `7.2.13` / `7.4` |
 | 验证方式 | CI 只编译 | 上板跑 WiFi 关联、蓝牙 inquiry、冷启动 |
 | 7.x API 适配 | 按版本复制整个函数（`#if` 分叉） | `compat.h` 用类型别名抹平签名，函数只写一份 |
 | `KERNEL_VERSION` 判断 | 312 处 | 214 处（含尚未清理的厂商遗留） |
@@ -44,10 +46,10 @@ Armbian 也在维护同一份驱动：[armbian/uwe5622](https://github.com/armbi
 
 怎么选：
 
-- 在 Armbian 发行版内用、需要 Rockchip 板、或者要更老/更新的内核 → 用 Armbian 那份。
-- 自己的发行版、需要 MAC 管理、需要零内核补丁、要在 7.2.13 上有实测证据 → 用本仓库。
+- 在 Armbian 发行版内用、需要 Rockchip 板、或者要更老的内核 → 可参考 Armbian 的归档版本（不再更新）。
+- 自己的发行版、需要 MAC 管理、需要零内核补丁、要在 6.18 / 7.2.13 / 7.4 上有实测证据 → 用本仓库。
 
-两边面向的系统不同，会各自继续演进，不计划合并。
+两边面向的系统不同，不计划合并；Armbian 仓库已于 2026-12-20 归档。
 
 ## 依赖
 
