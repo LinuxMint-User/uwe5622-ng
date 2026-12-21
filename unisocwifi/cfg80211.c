@@ -705,12 +705,14 @@ static int sprdwl_add_cipher_key(struct sprdwl_vif *vif, bool pairwise,
 
 static int sprdwl_cfg80211_add_key(struct wiphy *wiphy,
 				   wcn_cfg80211_arg_t *dev,
-				   int link_id, u8 key_index, bool pairwise,
+				   int link_id, u8 key_index,
+				   wcn_cfg80211_key_type_t key_type,
 				   const u8 *mac_addr,
 				   struct key_params *params)
 {
 	struct net_device *ndev = wcn_cfg80211_ndev(dev);
 	struct sprdwl_vif *vif = netdev_priv(ndev);
+	bool pairwise = wcn_cfg80211_key_is_pairwise(key_type);
 
 	vif->key_index[pairwise] = key_index;
 	vif->key_len[pairwise][key_index] = params->key_len;
@@ -732,11 +734,13 @@ static int sprdwl_cfg80211_add_key(struct wiphy *wiphy,
 
 static int sprdwl_cfg80211_del_key(struct wiphy *wiphy,
 				   wcn_cfg80211_arg_t *dev,
-				   int link_id, u8 key_index, bool pairwise,
+				   int link_id, u8 key_index,
+				   wcn_cfg80211_key_type_t key_type,
 				   const u8 *mac_addr)
 {
 	struct net_device *ndev = wcn_cfg80211_ndev(dev);
 	struct sprdwl_vif *vif = netdev_priv(ndev);
+	bool pairwise = wcn_cfg80211_key_is_pairwise(key_type);
 
 	//wl_ndev_log(L_DBG, ndev, "%s key_index=%d, pairwise=%d\n",
 	//		__func__, key_index, pairwise);
@@ -2657,25 +2661,35 @@ void sprdwl_cfg80211_dump_frame_prot_info(int send, int freq,
 static int sprdwl_cfg80211_remain_on_channel(struct wiphy *wiphy,
 						 struct wireless_dev *wdev,
 						 struct ieee80211_channel *chan,
-						 unsigned int duration, u64 *cookie
+						 unsigned int duration,
+						 wcn_cfg80211_cookie_arg(cookie)
 						 wcn_cfg80211_roc_addr_param)
 {
 	struct sprdwl_vif *vif = container_of(wdev, struct sprdwl_vif, wdev);
 	enum nl80211_channel_type channel_type = 0;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
 	static u64 remain_index;
+#endif
+	u64 c;
 	int ret;
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	vif->listen_cookie = cookie;
+#else
 	*cookie = vif->listen_cookie = ++remain_index;
+#endif
+	c = wcn_cfg80211_cookie_val(cookie);
+
 	wl_ndev_log(L_DBG, wdev->netdev, "%s %d for %dms, cookie %lld\n",
-			__func__, chan->center_freq, duration, *cookie);
+			__func__, chan->center_freq, duration, c);
 	memcpy(&vif->listen_channel, chan, sizeof(struct ieee80211_channel));
 
 	ret = sprdwl_remain_chan(vif->priv, vif->ctx_id, chan,
-				 channel_type, duration, cookie);
+				 channel_type, duration, c);
 	if (ret)
 		return ret;
 
-	cfg80211_ready_on_channel(wdev, *cookie, chan, duration, GFP_KERNEL);
+	cfg80211_ready_on_channel(wdev, c, chan, duration, GFP_KERNEL);
 
 	return 0;
 }
@@ -2695,13 +2709,14 @@ static int sprdwl_cfg80211_cancel_remain_on_channel(struct wiphy *wiphy,
 static int sprdwl_cfg80211_mgmt_tx(struct wiphy *wiphy,
 				   struct wireless_dev *wdev,
 				   struct cfg80211_mgmt_tx_params *params,
-				   u64 *cookie)
+				   wcn_cfg80211_cookie_arg(cookie))
 #else
 static int sprdwl_cfg80211_mgmt_tx(struct wiphy *wiphy,
 				   struct wireless_dev *wdev,
 				   struct ieee80211_channel *chan, bool offchan,
 				   unsigned int wait, const u8 *buf, size_t len,
-				   bool no_cck, bool dont_wait_for_ack, u64 *cookie)
+				   bool no_cck, bool dont_wait_for_ack,
+				   wcn_cfg80211_cookie_arg(cookie))
 #endif
 {
 	struct sprdwl_vif *vif = container_of(wdev, struct sprdwl_vif, wdev);
@@ -2712,11 +2727,17 @@ static int sprdwl_cfg80211_mgmt_tx(struct wiphy *wiphy,
 	unsigned int wait = params->wait;
 	bool dont_wait_for_ack = params->dont_wait_for_ack;
 #endif
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
 	static u64 mgmt_index;
+#endif
+	u64 c;
 	int ret = 0;
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
 	*cookie = ++mgmt_index;
-	wl_ndev_log(L_DBG, wdev->netdev, "%s cookie %lld\n", __func__, *cookie);
+#endif
+	c = wcn_cfg80211_cookie_val(cookie);
+	wl_ndev_log(L_DBG, wdev->netdev, "%s cookie %lld\n", __func__, c);
 
 	sprdwl_cfg80211_dump_frame_prot_info(1, chan->center_freq, buf, len);
 	/* send tx mgmt */
@@ -2724,10 +2745,10 @@ static int sprdwl_cfg80211_mgmt_tx(struct wiphy *wiphy,
 		ret = sprdwl_tx_mgmt(vif->priv, vif->ctx_id,
 					 ieee80211_frequency_to_channel
 					 (chan->center_freq), dont_wait_for_ack,
-					 wait, cookie, buf, len);
+					 wait, c, buf, len);
 		if (ret)
 			if (!dont_wait_for_ack)
-				cfg80211_mgmt_tx_status(wdev, *cookie, buf, len,
+				cfg80211_mgmt_tx_status(wdev, c, buf, len,
 							0, GFP_KERNEL);
 	}
 

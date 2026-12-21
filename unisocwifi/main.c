@@ -18,6 +18,7 @@
 #include "sprdwl.h"
 #include "npi.h"
 #include "cfg80211.h"
+#include "compat.h"
 #include "cmdevt.h"
 #include "txrx.h"
 #include "msg.h"
@@ -846,6 +847,15 @@ static int sprdwl_ioctl(struct net_device *ndev, struct ifreq *req, int cmd)
 	return 0;
 }
 
+#ifdef WCN_NDO_SIOCDEVPRIVATE
+static int sprdwl_siocdevprivate(struct net_device *ndev, struct ifreq *req,
+				 void __user *data, int cmd)
+{
+	(void)data;
+	return sprdwl_ioctl(ndev, req, cmd);
+}
+#endif
+
 static bool mc_address_changed(struct net_device *ndev)
 {
 	struct sprdwl_vif *vif = netdev_priv(ndev);
@@ -965,7 +975,11 @@ static struct net_device_ops sprdwl_netdev_ops = {
 	.ndo_start_xmit = sprdwl_start_xmit,
 	.ndo_get_stats = sprdwl_get_stats,
 	.ndo_tx_timeout = sprdwl_tx_timeout,
+#ifdef WCN_NDO_SIOCDEVPRIVATE
+	.ndo_siocdevprivate = sprdwl_siocdevprivate,
+#else
 	.ndo_do_ioctl = sprdwl_ioctl,
+#endif
 	.ndo_set_mac_address = sprdwl_set_mac,
 };
 

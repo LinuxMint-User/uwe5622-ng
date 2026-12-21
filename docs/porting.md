@@ -1,6 +1,6 @@
 # 移植到新内核
 
-把驱动从当前已验证的版本（`6.18.0` / `7.2.13`）迁移到更新的主线内核时，按下面顺序执行。
+把驱动从当前已验证的版本（`6.18.0` / `7.2.13` / `7.4`）迁移到更新的主线内核时，按下面顺序执行。
 每步都有明确的"完成判据"，不要跳步。
 
 ## 0. 先留退路
@@ -31,6 +31,14 @@ git -C linux-new diff <旧版本tag>..<新版本tag> -- include/net/cfg80211.h |
 `change_beacon` → `cfg80211_ap_update`、`tdls_mgmt` 增加 `link_id`、
 `change_station` / `delete_station` 改用 `wireless_dev *`、`remain_on_channel` 参数变化、
 `strncpy` 与 `linux/of_gpio.h` 被移除。
+
+`7.2 → 7.4` 之间新增的断点（同样已收进 `compat.h`）：
+
+- `net_device_ops.ndo_do_ioctl` 被移除，`SIOCDEVPRIVATE` 私有 ioctl 改走
+  `ndo_siocdevprivate(dev, ifreq, data, cmd)`；
+- `cfg80211_ops.add_key` / `del_key` 的 `bool pairwise` 换成 `enum nl80211_key_type`；
+- `remain_on_channel` 与 `mgmt_tx` 的 `u64 *cookie` 出参改为 `u64 cookie`
+  传值（cookie 由 `cfg80211_assign_cookie()` 生成，驱动不再自己编号）。
 
 ## 2. 准备内核树
 

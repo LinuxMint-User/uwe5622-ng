@@ -42,7 +42,7 @@ echo "== 3. 蓝牙 =="
 if [ -e /sys/class/bluetooth/hci0 ]; then
 	pass "hci0 存在"
 	INFO=$(btmgmt info 2>/dev/null)
-	if echo "$INFO" | grep -q 'powered'; then
+	if echo "$INFO" | grep -q 'current settings:.*powered'; then
 		pass "hci0 powered"
 	else
 		bad "hci0 未 powered"
