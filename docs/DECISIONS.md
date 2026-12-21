@@ -18,7 +18,8 @@
 | W-011 | 2026-12-21 | MAC 地址 | `addr_mgt/` 编译 `sunxi_addr` 模块，从设备树 `serial-number` 派生每板唯一 MAC | 事实 | `addr_mgt/sunxi-addr.c`；`README.md` | active | — |
 | W-012 | 2026-12-21 | DKMS 打包 | DKMS 3.x 忽略 `DEST_MODULE_LOCATION`；4 个模块装到 `updates/dkms/`；`MAKE[0]` 置空 `CROSS_COMPILE` | 事实 | `dkms.conf`；冻结 `计划.md` §10.4 | active | — |
 | W-013 | 2026-12-21 | 7.4 其它变动 | 核对 7.4 cfg80211/蓝牙头文件其它变化（如 `probe_client`→`probe_peer`、`cfg80211_find_ie` 参数枚举），本驱动未使用，无需适配 | 事实 | 2026-12-21 源码比对 | active | — |
-| W-014 | 2026-12-21 | 构建环境 | 内核树放无空格 `~/.cache/uwe5622-build/`，编译并发 ≤ `-j10`；中断后清理后台残留 | 决定 | 用户要求（2026-12-21）；冻结 `计划.md` §9.1 | active | — |
+| W-014 | 2026-12-21 | 构建环境 | 内核树放无空格 `~/.cache/uwe5622-build/`，编译并发 ≤ `-j10`；中断后清理后台残留 | 决定 | 用户要求（2026-12-21）；冻结 `计划.md` §9.1 | superseded | W-018 |
 | W-015 | 2026-12-21 | 模块部署路径 | 模块包只解到 `/lib/modules/<ver>`；禁止 `tar -C /`（会破坏 `/lib -> usr/lib` 软链接） | 事实 | 冻结 `计划.md` §10.4 事故记录 | active | — |
 | W-016 | 2026-12-21 | 7.4 上板结果 | 板子 7.4.0 冷启动 4 模块自动加载；WiFi 扫 16 BSS；蓝牙 unblock 后 inquiry 79 设备；dmesg 无 Oops/HCI timeout | 事实 | 2026-12-21 用户实机 `smoke.sh` 输出 | active | — |
 | W-017 | 2026-12-21 | Armbian 仓库状态 | `armbian/uwe5622` 已于 2026-12-20T17:17:47Z 归档（archived），README 无说明；不再作为活跃上游，对比表仅作历史参考 | 事实 | GitHub API `repos/armbian/uwe5622`（2026-12-21 查询） | active | — |
+| W-018 | 2026-12-21 | 构建并发 | 编译并发取 `nproc - 2`（至少 1），留 2 个核心给其他进程，不写死 `-j10`；内核树仍放无空格 `~/.cache/uwe5622-build/` | 决定 | 用户修正（2026-12-21） | active | — |

@@ -17,8 +17,9 @@
 ## 固定命令
 
 ```bash
-# 交叉编译单内核（开发机，并发 ≤ -j10）
-make KDIR=~/.cache/uwe5622-build/linux-7.4 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j10
+# 交叉编译单内核（开发机；并发 = nproc - 2，至少 1，留 2 核给其他进程）
+JOBS=$(( $(nproc) - 2 )); [ "$JOBS" -lt 1 ] && JOBS=1
+make KDIR=~/.cache/uwe5622-build/linux-7.4 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j"$JOBS"
 
 # 多内核编译矩阵
 ./scripts/build-matrix.sh ~/.cache/uwe5622-build/linux-7.4

@@ -21,7 +21,7 @@
 | 危险：板子实机 | `scripts/install.sh`、`scripts/smoke.sh`（会 `modprobe`/`rfkill`/`hciattach`）、改 `/lib/firmware/`、改 `/boot/extlinux`、板子 `sudo`/`reboot` | 用户执行或先问 |
 | 危险：外部与不可逆 | `git push`、改写已推送历史、删除固件/ini 文件、`make clean` 误删用源码 | 用户执行或先问 |
 | 危险：依赖与外网 | 安装内核 headers/工具链、下载固件或上游源码 | 用户执行或先问 |
-| 安全：仓库内与本地构建 | 读文件、改仓库内代码/文档、本地交叉编译（并发 ≤ `-j10`）、`scripts/build-matrix.sh`（使用已有本地树）、本地校验、本地 git commit、追加 journal、`/tmp` 临时文件并清理 | AI 可直接执行并报告 |
+| 安全：仓库内与本地构建 | 读文件、改仓库内代码/文档、本地交叉编译（并发取 `nproc - 2`，至少 1）、`scripts/build-matrix.sh`（使用已有本地树）、本地校验、本地 git commit、追加 journal、`/tmp` 临时文件并清理 | AI 可直接执行并报告 |
 
 ## 硬规则
 
@@ -29,7 +29,7 @@
 - 新内核 API 差异优先收进 `compat.h`（用类型别名/宏抹平签名，函数只写一份），禁止按版本复制整函数。
 - 平台差异集中在 `unisocwcn/platform/`；非 SDIO 路径（PCIe/SIPC）默认不编译，不要顺手改动。
 - 换内核先按 `docs/porting.md` 的顺序查断点 → 改 `compat.h`/必要调用点 → `scripts/build-matrix.sh` → 上板 `scripts/smoke.sh`。
-- 本地编译并发不超过 `-j10`；结束后确认无后台残留 make/脚本；中断后先清理再继续。
+- 本地编译并发取 `nproc - 2`（至少 1），留 2 个核心给其他进程；结束后确认无后台残留 make/脚本；中断后先清理再继续。
 - 含空格的路径不能直接给 Kbuild `M=`；使用 `BUILDSRC` 或把内核树放 `~/.cache/uwe5622-build/`。
 - 禁止 `tar -C /` 解模块包（会破坏板子 `/lib -> usr/lib` 软链接）；模块包只解到 `/lib/modules/<ver>`。
 - 结论/验证状态按 `docs/RECORDING.md` 记录；未经实机确认只写“已改，待验证”。
