@@ -19,7 +19,7 @@
 ./scripts/build-matrix.sh ~/.cache/uwe5622-build/linux-7.4
 
 # 板子：冒烟（家目录已有 smoke.sh，不要重复上传）
-sudo /home/echan/smoke.sh
+sudo ~/smoke.sh
 ```
 
 ## 注意

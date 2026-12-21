@@ -22,7 +22,7 @@
 ## 当前主线
 
 1. 当前没有进行中的功能开发；维护目标是让树外驱动持续跟主线内核编译与上板。
-2. 换内核流程：读 [`porting.md`](porting.md) → 检查 API 断点 → 改 `compat.h` 等 → `./scripts/build-matrix.sh <树...>` → 上板部署 → `sudo /home/echan/smoke.sh`。
+2. 换内核流程：读 [`porting.md`](porting.md) → 检查 API 断点 → 改 `compat.h` 等 → `./scripts/build-matrix.sh <树...>` → 上板部署 → `sudo ~/smoke.sh`。
 3. 已知未做：长期稳定性 / WiFi 断流重连 / 休眠唤醒；遗留的厂商 `KERNEL_VERSION` 判断清理（低优先）。
 
 ## 关键否证（勿重试）

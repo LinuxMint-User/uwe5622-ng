@@ -28,7 +28,7 @@ make KDIR=~/.cache/uwe5622-build/linux-7.4 ARCH=arm64 CROSS_COMPILE=aarch64-linu
 bash -n scripts/*.sh
 
 # 板子上冒烟（危险操作，由用户执行；蓝牙被 rfkill block 时蓝牙项预期 FAIL）
-sudo /home/echan/smoke.sh
+sudo ~/smoke.sh
 ```
 
 ## 交付校验
