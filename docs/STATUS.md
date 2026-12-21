@@ -5,7 +5,7 @@
 
 ## 分支 / 版本
 
-- 仓库：`LinuxMint-User/uwe5622-ng`，分支 `main`，当前 `04702f2`（已推送）。
+- 仓库：`LinuxMint-User/uwe5622-ng`，分支 `main`，已推送；驱动适配基线 commit `04702f2`（7.4 适配），其后为文档规范化提交（不记录 HEAD 哈希，避免提交自引用）。
 - 四个模块（名称固定）：`uwe5622_bsp_sdio`、`sprdwl_ng`、`sprdbt_tty`、`sunxi_addr`。
 - 已验证内核：`7.4`、`7.2.13`、`6.18.0`；最新 7.4 于 2026-12-21 编译 + 上板冒烟通过。
 - 支持方式：树外构建、零内核补丁；新内核断点集中在 `compat.h`（详见 [`porting.md`](porting.md)）。
