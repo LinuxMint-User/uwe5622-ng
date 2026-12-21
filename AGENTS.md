@@ -40,7 +40,6 @@
 - 板子家目录已有 `/home/echan/smoke.sh`；不要重复上传新的 smoke 脚本。
 - 7.4 断点：`ndo_do_ioctl`→`ndo_siocdevprivate`；`add_key`/`del_key` 的 `bool`→`nl80211_key_type`；`remain_on_channel`/`mgmt_tx` 的 `cookie` 改为按值传。
 - `btnxpuart` 与本驱动无关；板子上的 `hciattach_opi` 负责拉起蓝牙。
-- `armbian/uwe5622` 已于 2026-12-20 归档，不要再把它当作活跃上游；本仓库 README 保留历史对比。
 
 ## 提交与记录
 
