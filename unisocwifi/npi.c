@@ -42,7 +42,7 @@ static int sprdwl_get_flag(void)
 	char file_data[2];
 	unsigned long long tmp;
 
-	fp = filp_open(SPRDWL_PSM_PATH, O_RDONLY, 0);
+	fp = wcn_filp_open(SPRDWL_PSM_PATH, O_RDONLY, 0);
 	if (IS_ERR(fp)) {
 		wl_err("open file:%s failed\n", SPRDWL_PSM_PATH);
 		return PTR_ERR(fp);

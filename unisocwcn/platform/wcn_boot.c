@@ -576,7 +576,7 @@ static int marlin_find_sdio_device_id(unsigned char *path)
 
 	sprintf(sdio_id_path, path);
 	for (i = 0; i < open_cnt; i++) {
-		filp = filp_open(sdio_id_path, O_RDONLY, 0644);
+		filp = wcn_filp_open(sdio_id_path, O_RDONLY, 0644);
 		if (IS_ERR(filp))
 			msleep(100);
 		else
@@ -678,7 +678,7 @@ static int marlin_tsx_cali_data_read(struct tsx_data *p_tsx_data)
 	loff_t offset = 0;
 	char *pdata;
 
-	file = filp_open(WCN_AFC_CALI_PATH, O_RDONLY, 0);
+	file = wcn_filp_open(WCN_AFC_CALI_PATH, O_RDONLY, 0);
 	if (IS_ERR(file)) {
 		WCN_ERR("open file error\n");
 		return -1;

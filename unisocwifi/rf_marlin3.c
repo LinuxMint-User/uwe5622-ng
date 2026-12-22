@@ -17,6 +17,7 @@
 #include <marlin_platform.h>
 
 #include "sprdwl.h"
+#include "compat.h"
 
 #ifdef CUSTOMIZE_WIFI_CFG_PATH
 #define WIFI_BOARD_CFG_PATH CUSTOMIZE_WIFI_CFG_PATH
@@ -412,7 +413,7 @@ static int wifi_nvm_parse(const char *path, void *p_data)
 #endif
 	int ret = 0;
 
-	file = filp_open(path, O_RDONLY, 0);
+	file = wcn_filp_open(path, O_RDONLY, 0);
 	if (IS_ERR(file)) {
 		pr_err("open file %s error\n", path);
 		return -1;

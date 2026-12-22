@@ -20,6 +20,7 @@
 #include "pcie_boot.h"
 #include "pcie_dbg.h"
 #include "wcn_log.h"
+#include "compat.h"
 
 #define FIRMWARE_PATH "/bin/wcnmodem.bin"
 #define FIRMWARE_SIZE_MAX 0xf0c00
@@ -34,7 +35,7 @@ static char *load_firmware_data(int size)
 	loff_t pos = 0;
 
 	PCIE_INFO("%s enter,size=0X%x", __func__, size);
-	file = filp_open(FIRMWARE_PATH, O_RDONLY, 0);
+	file = wcn_filp_open(FIRMWARE_PATH, O_RDONLY, 0);
 
 	if (IS_ERR(file)) {
 		PCIE_INFO("firmware open fail %d", IS_ERR(file));

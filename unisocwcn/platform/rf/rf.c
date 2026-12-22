@@ -21,6 +21,7 @@
 #include <marlin_platform.h>
 #include "rf.h"
 #include "wcn_integrate.h"
+#include "compat.h"
 
 #define SYSTEM_WIFI_CONFIG_FILE "/lib/firmware/connectivity_configure.ini"
 #define SYSTEM_WIFI_CALI_FILE "/lib/firmware/connectivity_calibration.ini"
@@ -590,7 +591,7 @@ static int wifi_nvm_parse(const char *path, const int type, void *p_data)
 
 	pr_info("%s()...\n", __func__);
 
-	file = filp_open(path, O_RDONLY, 0);
+	file = wcn_filp_open(path, O_RDONLY, 0);
 	if (IS_ERR(file)) {
 		pr_err("open file %s error\n", path);
 		return -1;
@@ -646,7 +647,7 @@ int get_connectivity_config_param(struct wifi_config_t *p)
 		struct file *file;
 
 		path = VENDOR_WIFI_CONFIG_AD_FILE;
-		file = filp_open(path, O_RDONLY, 0);
+		file = wcn_filp_open(path, O_RDONLY, 0);
 		if (IS_ERR(file)) {
 			pr_err("open file %s error,try vendor/etc\n", path);
 			path = VENDOR_WIFI_CONFIG_FILE;
@@ -682,7 +683,7 @@ int get_connectivity_cali_param(struct wifi_cali_t *p)
 		struct file *file;
 
 		path = VENDOR_WIFI_CALI_AD_FILE;
-		file = filp_open(path, O_RDONLY, 0);
+		file = wcn_filp_open(path, O_RDONLY, 0);
 		if (IS_ERR(file)) {
 			pr_err("open file %s error,try vendor/etc\n", path);
 			path = VENDOR_WIFI_CALI_FILE;
@@ -726,7 +727,7 @@ static void cali_save_file(char *path, struct wifi_cali_t *p)
 	int i, j;
 
 
-	fp = filp_open(path, O_RDWR | O_CREAT | O_TRUNC, 0771);
+	fp = wcn_filp_open(path, O_RDWR | O_CREAT | O_TRUNC, 0771);
 	if (IS_ERR_OR_NULL(fp)) {
 		pr_err("%s(), open error!\n", __func__);
 		return;

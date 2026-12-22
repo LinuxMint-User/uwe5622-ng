@@ -2667,13 +2667,21 @@ static int sprdwl_cfg80211_remain_on_channel(struct wiphy *wiphy,
 {
 	struct sprdwl_vif *vif = container_of(wdev, struct sprdwl_vif, wdev);
 	enum nl80211_channel_type channel_type = 0;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
 	static u64 remain_index;
 #endif
 	u64 c;
 	int ret;
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	/*
+	 * rx_addr (7.2+) is ignored: this driver/firmware has no off-channel
+	 * receive address filtering, so do not pretend to support it.
+	 */
+#if WCN_CFG80211_WDEV_OPS
+	(void)rx_addr;
+#endif
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
 	vif->listen_cookie = cookie;
 #else
 	*cookie = vif->listen_cookie = ++remain_index;
@@ -2727,13 +2735,13 @@ static int sprdwl_cfg80211_mgmt_tx(struct wiphy *wiphy,
 	unsigned int wait = params->wait;
 	bool dont_wait_for_ack = params->dont_wait_for_ack;
 #endif
-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
 	static u64 mgmt_index;
 #endif
 	u64 c;
 	int ret = 0;
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
 	*cookie = ++mgmt_index;
 #endif
 	c = wcn_cfg80211_cookie_val(cookie);

@@ -33,6 +33,7 @@
 #include "mdbg_type.h"
 #include "wcn_glb.h"
 #include "wcn_glb_reg.h"
+#include "compat.h"
 
 #define GNSSDUMP_INFO(format, arg...) pr_info("gnss_dump: " format, ## arg)
 #define GNSSDUMP_ERR(format, arg...) pr_err("gnss_dump: " format, ## arg)
@@ -121,7 +122,7 @@ static int wcn_chmod(char *path, char *mode)
 
 static int gnss_creat_gnss_dump_file(void)
 {
-	gnss_dump_file = filp_open(GNSS_MEMDUMP_PATH,
+	gnss_dump_file = wcn_filp_open(GNSS_MEMDUMP_PATH,
 		O_RDWR | O_CREAT | O_TRUNC, 0666);
 	GNSSDUMP_INFO("gnss_creat_gnss_dump_file entry\n");
 	if (IS_ERR(gnss_dump_file)) {
@@ -224,7 +225,7 @@ static int gnss_dump_cp_register_data(u32 addr, u32 len)
 	}
 
 	if (IS_ERR(gnss_dump_file)) {
-		gnss_dump_file = filp_open(GNSS_MEMDUMP_PATH,
+		gnss_dump_file = wcn_filp_open(GNSS_MEMDUMP_PATH,
 			O_RDWR | O_CREAT | O_APPEND, 0666);
 		if (IS_ERR(gnss_dump_file)) {
 			GNSSDUMP_ERR("%s  open file mem error\n", __func__);
@@ -284,7 +285,7 @@ static int gnss_dump_ap_register(void)
 
 	GNSSDUMP_INFO("%s ap reg data\n", __func__);
 	if (IS_ERR(gnss_dump_file)) {
-		gnss_dump_file = filp_open(GNSS_MEMDUMP_PATH,
+		gnss_dump_file = wcn_filp_open(GNSS_MEMDUMP_PATH,
 			O_RDWR | O_CREAT | O_APPEND, 0666);
 		if (IS_ERR(gnss_dump_file)) {
 			GNSSDUMP_ERR("%s open file mem error\n", __func__);
@@ -394,7 +395,7 @@ static int gnss_dump_share_memory(u32 len)
 	}
 
 	if (IS_ERR(gnss_dump_file)) {
-		gnss_dump_file = filp_open(GNSS_MEMDUMP_PATH,
+		gnss_dump_file = wcn_filp_open(GNSS_MEMDUMP_PATH,
 			O_RDWR | O_CREAT | O_APPEND, 0666);
 		if (IS_ERR(gnss_dump_file)) {
 			GNSSDUMP_ERR("%s open file mem error\n", __func__);
@@ -481,7 +482,7 @@ static int gnss_ext_dump_data(unsigned int start_addr, int len)
 	}
 
 	if (IS_ERR(gnss_dump_file)) {
-		gnss_dump_file = filp_open(GNSS_MEMDUMP_PATH,
+		gnss_dump_file = wcn_filp_open(GNSS_MEMDUMP_PATH,
 			O_RDWR | O_CREAT | O_APPEND, 0666);
 		if (IS_ERR(gnss_dump_file)) {
 			GNSSDUMP_ERR("%s  open file mem error\n", __func__);

@@ -24,6 +24,7 @@
 #include "tty.h"
 #include "alignment/sitm.h"
 #include <marlin_platform.h>
+#include "compat.h"
 
 #define CMD_TIMEOUT 5000
 #define MAX_WAKE_DEVICE_MAX_NUM 36
@@ -129,7 +130,7 @@ int mtty_bt_read_conf(void)
 	loff_t file_size = 0;
 	loff_t file_offset = 0;
 	memset(bt_wake_dev_db, 0, sizeof(mtty_bt_wake_t) * MAX_WAKE_DEVICE_MAX_NUM);
-	bt_conf_fp = filp_open(CONFIG_FILE_PATH, O_RDONLY, 0);
+	bt_conf_fp = wcn_filp_open(CONFIG_FILE_PATH, O_RDONLY, 0);
 	if (IS_ERR(bt_conf_fp)) {
 		pr_info("%s open file %s error %ld \n",
 				__func__, CONFIG_FILE_PATH, PTR_ERR(bt_conf_fp));

@@ -18,6 +18,7 @@
 #include "wcn_glb_reg.h"
 #include "wcn_gnss.h"
 #include "wcn_procfs.h"
+#include "compat.h"
 
 
 static struct mutex marlin_lock;
@@ -289,7 +290,7 @@ static int wcn_load_firmware_img(struct wcn_device *wcn_dev,
 
 	/* try to open file */
 	for (i = 1; i <= WCN_OPEN_MAX_CNT; i++) {
-		file = filp_open(path, O_RDONLY, 0);
+		file = wcn_filp_open(path, O_RDONLY, 0);
 		if (IS_ERR(file)) {
 			WCN_ERR("try open file %s,count_num:%d, file=%p\n",
 				path, i, file);

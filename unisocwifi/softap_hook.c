@@ -6,6 +6,7 @@
 
 #include "sprdwl.h"
 #include "wl_core.h"
+#include "compat.h"
 #define SOFTAP_INI_PATH "/data/misc/wifi/softap.ini"
 
 static bool is_valid_channel(struct wiphy *wiphy, int chn)
@@ -43,7 +44,7 @@ static int sprdwl_get_softap_chan(u8 *path)
 	if (path == NULL)
 		return -EINVAL;
 
-	fp = filp_open(path, O_RDONLY, 0);
+	fp = wcn_filp_open(path, O_RDONLY, 0);
 	if (IS_ERR(fp)) {
 		wl_err("Open file: %s failed(%ld)\n", path, PTR_ERR(fp));
 		return -EINVAL;

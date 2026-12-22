@@ -6,6 +6,7 @@
 #include <linux/proc_fs.h>
 #include "wcn_glb.h"
 #include "../sdio/sdiohal.h"
+#include "compat.h"
 
 #ifdef CONFIG_USB_EHCI_HCD
 #include <linux/vmalloc.h>
@@ -376,7 +377,7 @@ static int wcn_print_async(void)
 	static char ehci_async_path[128] =
 			"/sys/kernel/debug/usb/ehci/f9890000.ehci/async";
 
-	filp = filp_open(ehci_async_path, O_RDONLY, 0644);
+	filp = wcn_filp_open(ehci_async_path, O_RDONLY, 0644);
 	if (IS_ERR(filp))
 		wcn_usb_err("%s open %s error no:%ld\n",
 			    __func__, ehci_async_path, PTR_ERR(filp));
@@ -397,7 +398,7 @@ static int wcn_print_periodic(void)
 	static char ehci_periodic_path[128] =
 			"/sys/kernel/debug/usb/ehci/f9890000.ehci/periodic";
 
-	filp = filp_open(ehci_periodic_path, O_RDONLY, 0644);
+	filp = wcn_filp_open(ehci_periodic_path, O_RDONLY, 0644);
 	if (IS_ERR(filp))
 		wcn_usb_err("%s open %s error no:%ld\n",
 			    __func__, ehci_periodic_path, PTR_ERR(filp));
