@@ -32,13 +32,21 @@ git -C linux-new diff <旧版本tag>..<新版本tag> -- include/net/cfg80211.h |
 `change_station` / `delete_station` 改用 `wireless_dev *`、`remain_on_channel` 参数变化、
 `strncpy` 与 `linux/of_gpio.h` 被移除。
 
-`7.2 → 7.4` 之间新增的断点（同样已收进 `compat.h`）：
+`7.2 → 7.3` 的断点（已收进 `compat.h`；已用 7.3.10 内核树编译验证通过，并在自编 7.3.10 内核上冷启动上板 smoke 全通过，2026-12-22）：
+
+- `remain_on_channel` 与 `mgmt_tx` 的 `u64 *cookie` 出参改为 `u64 cookie`
+  传值（cookie 由 `cfg80211_assign_cookie()` 生成，驱动不再自己编号）；
+- kthread 不再共享 init 的 `fs_struct`，绝对路径（如 `/lib/firmware`）的
+  `filp_open()` 会解析到初始 rootfs；`compat.h` 提供 `wcn_filp_open()`，
+  `>= 7.3` 用 `scoped_with_init_fs()`，替代驱动里的 `filp_open()`；
+- 注：`remain_on_channel()` 的 `const u8 *rx_addr` 参数从 7.2 起就存在（7.2.13、
+  7.3、7.4 头文件均如此），不是 7.3 新增；本驱动忽略该参数，不做地址过滤。
+
+`7.4` 专属断点（已收进 `compat.h`）：
 
 - `net_device_ops.ndo_do_ioctl` 被移除，`SIOCDEVPRIVATE` 私有 ioctl 改走
   `ndo_siocdevprivate(dev, ifreq, data, cmd)`；
-- `cfg80211_ops.add_key` / `del_key` 的 `bool pairwise` 换成 `enum nl80211_key_type`；
-- `remain_on_channel` 与 `mgmt_tx` 的 `u64 *cookie` 出参改为 `u64 cookie`
-  传值（cookie 由 `cfg80211_assign_cookie()` 生成，驱动不再自己编号）。
+- `cfg80211_ops.add_key` / `del_key` 的 `bool pairwise` 换成 `enum nl80211_key_type`。
 
 ## 2. 准备内核树
 

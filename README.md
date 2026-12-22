@@ -17,9 +17,15 @@ Unisoc（展锐）UWE5622 / AW859A 无线芯片的 WiFi + 蓝牙驱动，**树�
 
 | 内核 | 结果 |
 |---|---|
-| `7.4` | 编译、冷启动自动加载、WiFi 扫描、蓝牙 inquiry 全部通过 |
-| `7.2.13` | 编译、加载、WiFi 扫描、蓝牙 inquiry 全部通过 |
+| `7.4` | 当前实测目标；2026-12-22 新模块冷启动自动加载、WiFi 扫描 13 BSS、蓝牙 inquiry 35 设备、dmesg 无 Oops/WARNING/BUG/无 HCI tx timeout，全部通过 |
+| `7.3.10` | 2026-12-22 自编 7.3.10 内核（复用 7.4 dtb）上板冷启动自动加载、WiFi 扫描 16 BSS、蓝牙 inquiry 41 设备、dmesg 无 Oops/WARNING/BUG/无 HCI tx timeout，全部通过 |
+| `7.2.13` | 编译、加载、WiFi 扫描、蓝牙 inquiry 全部通过（2026-12-21 基线） |
 | `6.18.0`（LTS） | 同上 |
+
+- 2026-12-22 合入 connect/roam 状态修复（`sprdwl_cfg80211_connect()` /
+  `sprdwl_report_connection()` 的状态回滚与 BSS 引用处理，以及 `cmdevt.c`
+  事件长度校验），7.4 本地编译通过，且 7.4 上板 smoke 全部通过；
+  7.3 兼容层另在自编 7.3.10 内核上完成冷启动上板 smoke（全部通过）。
 
 - **零内核补丁**：全部为树外模块，不修改内核源码，也不需要重新编译内核镜像。
 - 新内核的 API 差异优先收进 `compat.h`（用类型别名抹平签名，而不是按版本复制整个函数）；
@@ -34,7 +40,7 @@ Armbian 也曾维护同一份驱动：[armbian/uwe5622](https://github.com/armbi
 
 | | Armbian | 本仓库 |
 |---|---|---|
-| 重心 | 覆盖面：Armbian 构建系统内的多块板，Allwinner + Rockchip，6.1 ~ 7.1 | 深度：单板实测，`6.18.0` / `7.2.13` / `7.4` |
+| 重心 | 覆盖面：Armbian 构建系统内的多块板，Allwinner + Rockchip，6.1 ~ 7.1 | 深度：单板实测，`6.18.0` / `7.2.13` / `7.3.10` / `7.4` |
 | 验证方式 | CI 只编译 | 上板跑 WiFi 关联、蓝牙 inquiry、冷启动 |
 | 7.x API 适配 | 按版本复制整个函数（`#if` 分叉） | `compat.h` 用类型别名抹平签名，函数只写一份 |
 | `KERNEL_VERSION` 判断 | 312 处 | 214 处（含尚未清理的厂商遗留） |
@@ -47,7 +53,7 @@ Armbian 也曾维护同一份驱动：[armbian/uwe5622](https://github.com/armbi
 怎么选：
 
 - 在 Armbian 发行版内用、需要 Rockchip 板、或者要更老的内核 → 可参考 Armbian 维护过的版本。
-- 自己的发行版、需要 MAC 管理、需要零内核补丁、要在 6.18 / 7.2.13 / 7.4 上有实测证据 → 用本仓库。
+- 自己的发行版、需要 MAC 管理、需要零内核补丁、要在 6.18 / 7.2.13 / 7.3.10 / 7.4 上有实测证据 → 用本仓库。
 
 两边面向的系统不同，不计划合并；Armbian 仓库状态见 [docs/DECISIONS.md](docs/DECISIONS.md) W-017。
 
