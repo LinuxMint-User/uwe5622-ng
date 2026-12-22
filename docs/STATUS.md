@@ -1,6 +1,6 @@
 # 当前状态（uwe5622-ng）
 
-> 最后更新：2026-12-22 13:55 CST (+0800)（改本页前用 `date` 核对）。
+> 最后更新：2026-12-22 14:00 CST (+0800)（改本页前用 `date` 核对）。
 > 现行结论以 [`DECISIONS.md`](DECISIONS.md) 的 `active` 行为准；本页只做索引。
 
 ## 分支 / 版本
@@ -8,7 +8,7 @@
 - 仓库：`LinuxMint-User/uwe5622-ng`，分支 `main`，已推送；驱动适配基线 commit `04702f2`（7.4 适配），其后为文档规范化提交（不记录 HEAD 哈希，避免提交自引用）。
 - 四个模块（名称固定）：`uwe5622_bsp_sdio`、`sprdwl_ng`、`sprdbt_tty`、`sunxi_addr`。
 - 已验证内核：`7.3.10`、`7.4`、`7.2.13`、`6.18.0`；7.3.10 于 2026-12-22 在自编 7.3.10 内核上冷启动 smoke 全部通过（4 模块自动加载、WiFi 16 BSS、蓝牙 inquiry 41 设备、无 Oops/HCI timeout）；7.4 同日以新模块冷启动 smoke 全部通过（WiFi 13 BSS、蓝牙 inquiry 35 设备）。
-- 板子当前默认启动项为 `LABEL 7310`（7.3.10）；extlinux 备份 `/boot/extlinux/extlinux.conf.pre-7.3.10`，7.4/7.2.13 启动项保留。
+- 板子当前默认启动项为 `LABEL 74`（7.4.0，2026-12-22 验证后已从 7.3.10 换回；7.3.10 的 Image/dtb/模块仍保留在板子上，当前 extlinux 不再列出）；恢复前备份 `/boot/extlinux/extlinux.conf.pre-7.3.10` 保留。
 - 支持方式：树外构建、零内核补丁；新内核断点集中在 `compat.h`（详见 [`porting.md`](porting.md)）。
 
 ## 里程碑
