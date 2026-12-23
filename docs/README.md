@@ -19,6 +19,7 @@
 | 路径 | 用途 |
 |---|---|
 | [`../README.md`](../README.md) | 项目完整说明（依赖、构建、DKMS、与 Armbian 历史对比） |
+| [`../README.en.md`](../README.en.md) | English README (same content as above) |
 | [`../scripts/README.md`](../scripts/README.md) | 构建/部署/冒烟脚本说明 |
 
 ## 过程与历史

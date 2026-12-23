@@ -1,6 +1,6 @@
 # uwe5622-ng
 
-> 工作规则见 [`AGENTS.md`](AGENTS.md)；文档索引见 [`docs/README.md`](docs/README.md)；现行状态见 [`docs/STATUS.md`](docs/STATUS.md)。
+> 工作规则见 [`AGENTS.md`](AGENTS.md)；文档索引见 [`docs/README.md`](docs/README.md)；现行状态见 [`docs/STATUS.md`](docs/STATUS.md)；English: [`README.en.md`](README.en.md)。
 
 Unisoc（展锐）UWE5622 / AW859A 无线芯片的 WiFi + 蓝牙驱动，**树外（out-of-tree）构建**，面向主线内核。
 
