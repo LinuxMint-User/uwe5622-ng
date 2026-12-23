@@ -34,7 +34,9 @@ Unisoc（展锐）UWE5622 / AW859A 无线芯片的 WiFi + 蓝牙驱动，**树�
 
 ## 与 Armbian 版本的区别
 
-Armbian 也曾维护同一份驱动：[armbian/uwe5622](https://github.com/armbian/uwe5622)。下表保留作历史对比。两者同源
+Armbian 也维护同一份驱动。该驱动早期在 [armbian/uwe5622](https://github.com/armbian/uwe5622)，2026-12-20 已随 ArmBian 的树外驱动仓库整合迁入 [armbian/drivers/uwe5622](https://github.com/armbian/drivers/tree/main/uwe5622)，旧仓库归档（迁移保留完整历史，迁移后 `uwe5622/` 代码仍对应 `42f2b31`，截至 2026-12-23 尚无功能变化）。
+
+下表保留作历史对比（基于迁移前 `armbian/uwe5622`，截至 commit `42f2b31`，2026-12-10）。两者同源
 （他们从 `uwe5622-allwinner-v6.3.patch` 起步，本仓库从 Orange Pi 的 6.1 厂商树起步），
 213 个文件里 119 个逐字节相同，实质差异约 3.7k 行（占 1.8%）。区别在工程取向，不在驱动功能：
 
@@ -50,12 +52,14 @@ Armbian 也曾维护同一份驱动：[armbian/uwe5622](https://github.com/armbi
 | DKMS | `CLEAN=` 已弃用；只装 3 个模块 | 4 个模块全装，`MAKE[0]` 显式置空 `CROSS_COMPILE` |
 | 固件目录 | `/lib/firmware/uwe5622/` 优先 | `/lib/firmware/` |
 
+迁移后目前还没有新的驱动差异；以后 ArmBian 侧出现实质变化时再补新对比。
+
 怎么选：
 
-- 在 Armbian 发行版内用、需要 Rockchip 板、或者要更老的内核 → 可参考 Armbian 维护过的版本。
+- 在 Armbian 发行版内用、需要 Rockchip 板、或者要更老的内核 → 可参考 `armbian/drivers` 里的 `uwe5622`。
 - 自己的发行版、需要 MAC 管理、需要零内核补丁、要在 6.18 / 7.2.13 / 7.3.10 / 7.4 上有实测证据 → 用本仓库。
 
-两边面向的系统不同，不计划合并；Armbian 仓库状态见 [docs/DECISIONS.md](docs/DECISIONS.md) W-017。
+两边面向的系统不同，不计划合并；Armbian 仓库迁移记录见 [docs/DECISIONS.md](docs/DECISIONS.md) W-025。
 
 ## 依赖
 
